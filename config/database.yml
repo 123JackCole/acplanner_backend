@@ -32,7 +32,7 @@ development:
   # username: acplanner #postgres
 
   # The password associated with the postgres role (username).
-  # password: 12345
+  # password:
 
   # Connect on a TCP socket. Omitted by default since the client uses a
   # domain socket that doesn't need configuration. Windows does not have
@@ -83,4 +83,4 @@ production:
   url: <%= ENV['DATABASE_URL'] %>
   # database: acplanner_production # postgres
   # username: acplanner
-  # password: 1df0466a-0645-4a04-a2e4-4c1b69b92c4b
+  # password:
