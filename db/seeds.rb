@@ -1,5 +1,9 @@
 require "rest-client"
 
+# Checked first, so a missing key stops the seed before it deletes anything.
+API_KEY = ENV["API_KEY"]
+abort("Set API_KEY to your Nookipedia API key before seeding.") if API_KEY.to_s.empty?
+
 # Removes all old user accounts
 User.destroy_all
 
@@ -17,7 +21,6 @@ Villager.destroy_all
 main_collection = Collectable.create(name: "seed_collection")
 
 API_ENDPOINT = "https://nookipedia.com/api/"
-API_KEY = "1df0466a-0645-4a04-a2e4-4c1b69b92c4b"
 
 # Current list of Bugs
 def bugNames()
