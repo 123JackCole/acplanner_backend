@@ -12,9 +12,6 @@ gem "bcrypt", "~> 3.1"
 gem "jwt", "~> 3.5"
 gem "rack-cors", "~> 3.0"
 
-# Only db/seeds.rb uses this.
-gem "rest-client", "~> 2.1", require: false
-
 # Windows has no time zone files of its own.
 gem "tzinfo-data", platforms: %i[windows jruby]
 
