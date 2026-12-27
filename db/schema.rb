@@ -10,9 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2020_05_05_032819) do
+ActiveRecord::Schema[8.1].define(version: 2020_05_05_032819) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension "pg_catalog.plpgsql"
 
   create_table "bugs", force: :cascade do |t|
     t.integer "collectable_id"
@@ -132,5 +132,4 @@ ActiveRecord::Schema[7.0].define(version: 2020_05_05_032819) do
     t.string "leastfavclothing"
     t.string "favcolor"
   end
-
 end

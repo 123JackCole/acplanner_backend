@@ -1,36 +1,36 @@
 class Api::V1::TasksController < ApplicationController
-    skip_before_action :authorized
-
-    def index
-        @tasks = Task.all
-        render json: @tasks
+  # The ID in the address is the checklist's.
+  def show
+    if params[:id] == current_user.dailychecklist&.id.to_s
+      # The ticks are saved by position, so the order must never change.
+      render json: current_user.tasks.order(:id)
+    else
+      render json: { error: "Checklist not found" }, status: :not_found
     end
+  end
 
-    def show
-        @task = Task.where(dailychecklist_id: params[:id])
-        render json: @task
+  def create
+    task = Task.new(task_params.merge(dailychecklist: current_user.dailychecklist))
+    if task.save
+      render json: { task: TaskSerializer.new(task) }
+    else
+      render json: { message: task.errors.full_messages }
     end
+  end
 
-    def create
-        @task = Task.new(task_params)
-        if @task.valid?
-            @task.save
-            render json: { task: TaskSerializer.new(@task) }
-        else 
-            render json: { message: @task.errors.full_messages} 
-        end
+  def destroy
+    task = current_user.tasks.find_by(id: params[:id])
+    if task
+      task.destroy
+      render json: { message: "Task successfully deleted" }
+    else
+      render json: { error: "Task not found" }, status: :not_found
     end
+  end
 
-    def destroy
-        @task = Task.find(params[:id])
-        @task.destroy
-        render json: { message: "Task successfully deleted" }
-    end
+  private
 
-    private
-
-    def task_params
-        params.require(:task).permit(:dailychecklist_id, :name, :num_of_boxes)
-    end
-
+  def task_params
+    params.require(:task).permit(:name, :num_of_boxes)
+  end
 end

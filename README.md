@@ -5,31 +5,52 @@ AC Planner is a site aimed at Animal Crossing New Horizons enthusiasts!
 
 Here's a video [demo](https://www.youtube.com/watch?v=lEGqJHjB6ck)
 
-This repo contains the files for setting up the databse for AC Planner. To effectively use this project for your personal user you will need an API key from [Nookipedia](https://nookipedia.com/api/). Once I have hosted the site on Heroku I will update this readme with a link to bypass the requirement of gathering an API key.
+This repo contains the files for setting up the database for AC Planner. To effectively use this project for your personal user you will need an API key from [Nookipedia](https://nookipedia.com/api/).
 
 ---
 
 ## Installation
 
-1. Clone the repository
-2. Navigate your terminal directory inside of the cloned repo
-3. Run bundle install
-4. Start [Postgres](https://postgresapp.com/downloads.html)
-5. Run rails db:migrate
-6. Set your API key to the rails environment by typing "export API_KEY=(your key)" in your terminal, followed by "ruby -e 'p ENV["API_KEY"]'"
-7. Run rails db:seed (this will take some time)
-8. Run rails s to start the local server
-9. Set up the [frontend](https://github.com/123JackCole/acplanner_frontend)
+You need [Ruby 3.4](https://www.ruby-lang.org/en/downloads/) and [Postgres](https://www.postgresql.org/download/).
+
+1. Clone the repository and go into its folder
+2. Run `bundle install`
+3. Start Postgres
+4. Run `ruby bin/rails db:create db:migrate`
+5. Set `API_KEY` to your Nookipedia API key: `export API_KEY=...`, or `$env:API_KEY = "..."` in PowerShell
+6. Run `ruby bin/rails db:seed`. It takes some time, and it deletes the accounts and lists already in the database
+7. Set up the [frontend](https://github.com/123JackCole/acplanner_frontend)
+
+If Postgres needs a user name or password, set `PGUSER` and `PGPASSWORD`.
 
 ---
 
 ## Starting the Application
 
-Once everything is installed the pattern to open the site should be: 
-
 1. Start Postgres
-2. Run rails s on to start the backend
-3. Run npm start on the frontend
+2. Run `ruby bin/rails server` to start the backend on port 3000
+3. Run `npm start` in the frontend
+
+---
+
+## Tests
+
+`ruby bin/rails db:test:prepare test`
+
+Leave `DATABASE_URL` unset when you run them: the tests empty whatever database it points to.
+
+---
+
+## Running it on a server
+
+| Variable | What it is |
+|---|---|
+| `RAILS_ENV` | `production` |
+| `SECRET_KEY_BASE` | Signs the login tokens. Make one with `ruby bin/rails secret` and keep it private |
+| `DATABASE_URL` | Address of the Postgres database |
+| `FRONTEND_ORIGINS` | Websites that may call the API, separated by commas. Default: `https://123jackcole.github.io` |
+
+`/up` answers 200 when the app is running.
 
 ---
 
