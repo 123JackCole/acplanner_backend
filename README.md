@@ -5,7 +5,7 @@ AC Planner is a site aimed at Animal Crossing New Horizons enthusiasts!
 
 Here's a video [demo](https://www.youtube.com/watch?v=lEGqJHjB6ck)
 
-This repo contains the files for setting up the database for AC Planner. To effectively use this project for your personal user you will need an API key from [Nookipedia](https://nookipedia.com/api/).
+This repo contains the files for setting up the database for AC Planner.
 
 ---
 
@@ -17,9 +17,8 @@ You need [Ruby 3.4](https://www.ruby-lang.org/en/downloads/) and [Postgres](http
 2. Run `bundle install`
 3. Start Postgres
 4. Run `ruby bin/rails db:create db:migrate`
-5. Set `API_KEY` to your Nookipedia API key: `export API_KEY=...`, or `$env:API_KEY = "..."` in PowerShell
-6. Run `ruby bin/rails db:seed`. It takes some time, and it deletes the accounts and lists already in the database
-7. Set up the [frontend](https://github.com/123JackCole/acplanner_frontend)
+5. Run `ruby bin/rails db:seed` to load the bugs, fish, fossils and villagers. You can run it again at any time: it leaves accounts and checklists alone
+6. Set up the [frontend](https://github.com/123JackCole/acplanner_frontend)
 
 If Postgres needs a user name or password, set `PGUSER` and `PGPASSWORD`.
 
@@ -67,7 +66,7 @@ React
 
 ## Contributing
 
-This project gets its information from the [Nookipedia API](https://nookipedia.com/api/)
+The game data comes from [Nookipedia](https://nookipedia.com/) under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). See [db/game_data](db/game_data/README.md) for details and changes.
 
 ---
 
